@@ -1,0 +1,58 @@
+import express from "express";
+import pool from "./config/db.js";
+// import studentRoutes from "./routes/studentRoutes.js";
+
+const app = express();
+app.use(express.json());
+
+
+app.get("/",(req,res)=>{
+    res.send("students Mnagement API");
+});
+
+/*app.post("/api/students", (req, res) => {
+    res.send("Student Added");
+});*/
+
+
+app.get("/api/students",async(req,res)=>{
+    
+    try{
+        const result= await pool.query
+        ("SELECT * FROM project_students");
+
+        res.status(200).json(result.rows);
+    }
+
+
+    catch (error){
+        console.log(error.message);
+
+        res.status(500).json({message:"Database error"});
+    }
+});
+
+app.get("/api/courses",async(req,res)=>{
+    
+    try{
+        const result= await pool.query
+        ("SELECT * FROM project_courses");
+
+        res.status(200).json(result.rows);
+    }
+
+
+    catch (error){
+        console.log(error.message);
+
+        res.status(500).json({message:"Database error"});
+    }
+});
+
+
+
+const PORT=process.env.PORT || 3000;
+app.listen(PORT,()=>{
+    console.log(`server running on port ${PORT}`);
+
+});
