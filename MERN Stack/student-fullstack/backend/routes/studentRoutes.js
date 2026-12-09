@@ -3,6 +3,7 @@ import pool from "../config/db.js";
 
 const router=express.Router();
 
+// GET All students
 router.get("/",async(req,res)=>{
     const result= await pool.query
     ("SELECT * FROM project_students ORDER BY students_id");
@@ -11,6 +12,7 @@ router.get("/",async(req,res)=>{
 
 });
 
+//Post a student
 router.post("/", async (req, res) => {
 
     const { student_name, age, email, course_id } = req.body;
