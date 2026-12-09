@@ -14,7 +14,7 @@ app.get("/",(req,res)=>{
     res.send("Student Added");
 });*/
 
-
+//students table
 app.get("/api/students",async(req,res)=>{
     
     try{
@@ -32,6 +32,7 @@ app.get("/api/students",async(req,res)=>{
     }
 });
 
+// courses table
 app.get("/api/courses",async(req,res)=>{
     
     try{
