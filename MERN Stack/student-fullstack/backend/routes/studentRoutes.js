@@ -32,4 +32,44 @@ router.post("/", async (req, res) => {
 
 });
 
+// Update a student
+router.put("/:id",async(req,res)=>{
+    const{id}=req.params;
+    const{student_name,age,email,course_id}=req.body;
+
+    const result= await pool.query(
+        `UPDATE project_students
+        SET student_name=$1,
+        age=$2,
+        email=$3,
+        course_id=$4
+        WHERE student_id=$5
+        RETURNING *`,
+        [student_name,age,email,course_id,id]
+
+    );
+
+    if(result.rowCount===0){
+        return res.status(404).json({message:"student not found"});
+    }
+
+    res.status(200).json({message:"student updated successfully",student:result.rows[0]});
+});
+
+// delete a student
+router.delete("/:id",async(req,res)=>{
+    const{id}=req.params;
+
+    const result=await pool.query
+    (`DELETE FROM project_students
+        WHERE student_id=$1`,[id])
+
+
+if(result.rowCount===0){
+    return res.status(404).json({message:"student not found"});
+}
+
+res.status(200).json({message:"student deleted successfullay"});
+});
+
 export default router;
