@@ -1,11 +1,13 @@
 import express from "express";
 import pool from "./config/db.js";
 import studentRoutes from "./routes/studentRoutes.js";
+import courseRoutes from "./routes/courseRoutes.js";
 
 const app = express();
 app.use(express.json());
 
 app.use("/api/students", studentRoutes);
+app.use("/api/courses",courseRoutes);
 
 app.get("/",(req,res)=>{
     res.send("students Mnagement API");
