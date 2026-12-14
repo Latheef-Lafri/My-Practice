@@ -16,6 +16,31 @@ router.get("/",async(req,res)=>{
         res.status(200).json(result.rows);
 
     });
+
+
+
+// GET One Student
+router.get("/:id", async (req, res) => {
+
+    const { id } = req.params;
+
+    const result = await pool.query(
+        "SELECT * FROM project_students WHERE student_id = $1",
+        [id]
+    );
+
+    if (result.rowCount === 0) {
+        return res.status(404).json({
+            message: "student not found"
+        });
+    }
+
+    res.status(200).json(result.rows[0]);
+
+});
+
+
+
 //Post a student
 router.post("/",validatestudent, async (req, res) => {
 
