@@ -207,5 +207,31 @@ export default App;
 
 
 
+/*import { useState, useEffect } from "react";
 
+function App() {
+
+    const [count, setCount] = useState(0);
+
+    useEffect(() => {
+
+        document.title = `Count: ${count}`;
+
+    }, [count]);
+
+    return (
+        <>
+            <h1>Count: {count}</h1>
+
+            <button onClick={() => setCount(c => c + 1)}>
+                Increase
+            </button>
+        </>
+    );
+
+}
+
+export default App;
+
+*/
 
