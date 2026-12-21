@@ -1,3 +1,91 @@
+//Student Details Form
+
+/*import { useState } from "react";
+
+function App() {
+
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [age, setAge] = useState("");
+    const [course, setCourse] = useState("");
+
+    function handleSubmit(event) {
+
+        event.preventDefault();
+
+        alert(
+            `Name: ${name}\nEmail: ${email}\nAge: ${age}\nCourse: ${course}`
+        );
+
+    }
+
+    return (
+        <form onSubmit={handleSubmit}>
+
+            <h2>Student Registration</h2>
+
+            <label>Name:</label>
+            <input
+                type="text"
+                value={name}
+                onChange={e => setName(e.target.value)}
+                required
+            />
+
+            <br /><br />
+
+            <label>Email:</label>
+            <input
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                required
+            />
+
+            <br /><br />
+
+            <label>Age:</label>
+            <input
+                type="number"
+                value={age}
+                onChange={e => setAge(e.target.value)}
+                required
+            />
+
+            <br /><br />
+
+            <label>Course:</label>
+            <select
+                value={course}
+                onChange={e => setCourse(e.target.value)}
+                required
+            >
+                <option value="">Select Course</option>
+                <option value="SE">SE</option>
+                <option value="IT">IT</option>
+                <option value="CS">CS</option>
+            </select>
+
+            <br /><br />
+
+            <button type="submit">
+                Register Student
+            </button>
+
+        </form>
+    );
+
+}
+
+export default App;
+
+*/
+
+
+
+
+
+
 /*import studentCard from "./components/studentCard.jsx";
 function App (){
   return(
@@ -116,6 +204,7 @@ export default App;
 
 export default App;
 */
+
 
 
 
