@@ -19,6 +19,32 @@ function App (){
 
 export default App;
 
+
+
+function App() {
+
+    const students = [
+        { id: 1, name: "Raja" },
+        { id: 2, name: "Kumaran" },
+        { id: 3, name: "Ahamed" }
+    ];
+
+    return (
+        <>
+            <h1>Student List</h1>
+
+            {students.map(student => (
+                <p key={student.id}>
+                    {student.name}
+                </p>
+            ))}
+        </>
+    );
+
+}
+
+export default App;
+
 */
 
 
@@ -90,3 +116,7 @@ export default App;
 
 export default App;
 */
+
+
+
+
