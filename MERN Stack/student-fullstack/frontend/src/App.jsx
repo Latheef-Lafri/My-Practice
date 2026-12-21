@@ -71,7 +71,7 @@ export default App;
 
 
 
-function App(){
+/*function App(){
   function handleWelcome(){
     alert("Welcome Students!");
   }
@@ -89,3 +89,4 @@ function App(){
 }
 
 export default App;
+*/
