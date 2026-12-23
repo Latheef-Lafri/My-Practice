@@ -235,3 +235,50 @@ export default App;
 
 */
 
+/*import { useState } from "react";
+
+function App (){
+    const[isLoggedIn,setIsLoggedIn]=useState(false);
+
+    return(
+        <>
+        {
+            isLoggedIn?  (
+                <h1> Welcome to Dashboard </h1>
+            ) :
+            (<h1>Please Login</h1>)
+        }
+
+        <button onClick={()=> setIsLoggedIn (v=>!v)}> { isLoggedIn? "Logout" : "Login"}  </button>
+        </>
+    );
+}
+export default App;
+*/
+
+
+
+
+
+
+// list rendering
+
+/*function App(){
+    const students=[
+        {id:1,name:"Raja"},
+        {id:2,name:"Raj"},
+        {id:3,name:"Kumar"},
+        {id:4,name:"Ahmed"}
+    ];
+
+    return(
+        <>
+        <h1>Student List</h1>
+        {students.map(students => (<p key={students.id}>{students.name}</p>))}
+        </>
+    );
+}
+export default App;
+
+*/
+
