@@ -284,7 +284,7 @@ export default App;
 
 //Controlled component
 
-import { useState } from "react";
+/*import { useState } from "react";
 
 function App(){
     const [name,setName]=useState("");
@@ -310,3 +310,6 @@ function App(){
     );
 }
 export default App;
+*/
+
+
