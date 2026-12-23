@@ -314,3 +314,42 @@ export default App;
 
 
 //react router
+
+import { Routes,Route,Link} from "react-router";
+
+function Home (){
+    return <h1>This is Home Page</h1>;
+}
+
+function Student(){
+    return <h1>This id Student Page</h1>;
+   
+}
+
+function About(){
+    return <h1> This is About page</h1>;
+}
+
+function App(){
+    return(
+        <>
+        <nav>
+            <Link to ="/">Home</Link>
+            {"|"}
+            <Link to ="/students">Students</Link>
+            {"|"}
+            <Link to ="/About">About</Link>
+        </nav>
+
+        <Routes>
+            <Route path="/" element={<Home/>}/>
+
+            <Route path="/students" element={<Student/>}/>
+
+            <Route path="/about" element={<About/>}/>
+        
+        </Routes>
+        </>
+    );
+}
+export default App;
