@@ -1,10 +1,17 @@
 import express from "express";
+import cors from "cors";
 import pool from "./config/db.js";
 import studentRoutes from "./routes/studentRoutes.js";
 import courseRoutes from "./routes/courseRoutes.js";
 import errorHandler from "./middleware/errorHandler.js";
 
 const app = express();
+
+//CORS configuration
+app.use (cors ({
+    origin:process.env.FRONTEND_URL ||
+    "http://localhost:5173"
+}));
 
 
 // JSON Middleware
