@@ -165,13 +165,13 @@
   position: relative;
   width: 100%; */
 
-  &::before,
+  /* &::before,
   &::after {
     content: '';
     position: absolute;
     top: -4.5px;
     border: 5px solid transparent;
-  }
+  } */
 
   &::before {
     left: 0;
