@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import apiRequest from "../services/api";
 
 function Students() {
 
@@ -11,6 +12,21 @@ function Students() {
 
     const [name, setName] = useState("");
     const [age, setAge] = useState("");
+
+    async function getStudents(){
+        try{
+            const data = await apiRequest("/students");
+            console.log(data);
+        }
+
+        catch(error){
+            console.log(error.message);
+        }
+    }
+
+
+    
+    
 
  
 
@@ -53,8 +69,13 @@ function Students() {
     return (
         <div>
             <h1>Student Management System</h1>
+           
 
 
+            <button onClick={getStudents}>Get Students</button>
+
+ <br></br>
+            <br></br>
 
             <form onSubmit={addStudent}>
                 <input
