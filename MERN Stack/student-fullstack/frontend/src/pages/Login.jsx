@@ -10,7 +10,7 @@ function Login(){
         event.preventDefault();
 
         console.log ("Email:",email);
-        console.log("Passeord:",password);
+        console.log("Password:",password);
     };
 
     return(
