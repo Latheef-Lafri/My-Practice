@@ -4,20 +4,32 @@ import validatestudent from "../middleware/validatestudent.js";
 
 const router=express.Router();
 
-// GET All students
-router.get("/",async(req,res)=>{
+// GET All Students
+router.get("/", async (req, res) => {
 
-    const{search=" "}=req.query
-    const result=await pool.query
-    (`SELECT * FROM project_students
-        WHERE student_name ILIKE $1
-        ORDER BY student_id`,[`%${search}%`]);
+    const { search = "" } = req.query;
+
+    try {
+        const result = await pool.query(
+            `SELECT * FROM project_students
+             WHERE student_name ILIKE $1
+             ORDER BY student_id`,
+            [`%${search}%`]
+        );
 
         res.status(200).json(result.rows);
 
-    });
+    } catch (error) {
 
+        console.log(error.message);
 
+        res.status(500).json({
+            message: "Database error"
+        });
+
+    }
+
+});
 
 // GET One Student
 router.get("/:id", async (req, res) => {

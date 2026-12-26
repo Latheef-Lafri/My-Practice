@@ -1,22 +1,34 @@
+
 import { useState } from "react";
 
-function Students(){
-    const [students,setStudents]= useState([
-        {id:1,name:"Raja",age:22},
-        {id:2,name:"kumaran",age:24},
-        {id:3,name:"ahmed",age:21}
+function Students() {
 
+    const [students, setStudents] = useState([
+        { id: 1, name: "Raja", age: 22 },
+        { id: 2, name: "kumaran", age: 24 },
+        { id: 3, name: "ahmed", age: 21 }
     ]);
 
-    const[name,setName]=useState("");
-    const[age,setAge]=useState("");
+    const [name, setName] = useState("");
+    const [age, setAge] = useState("");
 
-    function addStudent(event){
+    // Fetch API Function
+    function getStudents() {
+
+        fetch("http://localhost:3000/api/students")
+            .then(response => response.json())
+            .then(data => console.log(data))
+            .catch(error => console.log(error));
+
+    }
+
+    // Add Student Function
+    function addStudent(event) {
         event.preventDefault();
 
-        const parseAge=Number(age);
+        const parseAge = Number(age);
 
-        if(
+        if (
             !name.trim() ||
             !Number.isInteger(parseAge) ||
             parseAge < 16 ||
@@ -25,49 +37,58 @@ function Students(){
             return;
         }
 
-        const newstudent={
-            id:crypto.randomUUID(),
-            name:name.trim(),
-            age:parseAge
+        const newstudent = {
+            id: crypto.randomUUID(),
+            name: name.trim(),
+            age: parseAge
         };
 
         setStudents(previousStudents => [
-            ...previousStudents,newstudent
+            ...previousStudents, newstudent
         ]);
 
         setName("");
         setAge("");
     }
 
-    function deleteStudent(id){
-        setStudents(previousStudents=>previousStudents.filter(
-            student=>student.id!==id
-        ));
+    // Delete Student Function
+    function deleteStudent(id) {
+        setStudents(previousStudents =>
+            previousStudents.filter(student => student.id !== id)
+        );
     }
 
-    return(
+    return (
         <div>
-            <h1>Student Managment System</h1>
+            <h1>Student Management System</h1>
+
+            <button type="button" onClick={getStudents}>
+                Get Students
+            </button>
+
             <form onSubmit={addStudent}>
                 <input
                     placeholder="Student Name"
                     value={name}
-                    onChange={e=>setName(e.target.value)}
-                    required />
+                    onChange={e => setName(e.target.value)}
+                    required
+                />
 
                 <input
                     type="number"
                     placeholder="Age"
                     value={age}
-                    onChange={e=>setAge(e.target.value)}
+                    onChange={e => setAge(e.target.value)}
                     min="16"
                     max="30"
-                    required />
+                    required
+                />
 
                 <button type="submit">Add Student</button>
             </form>
 
-            <h2>Student list</h2>
+            <h2>Student List</h2>
+
             <table>
                 <thead>
                     <tr>
@@ -76,13 +97,19 @@ function Students(){
                         <th>Action</th>
                     </tr>
                 </thead>
+
                 <tbody>
-                    {students.map(student=>(
+                    {students.map(student => (
                         <tr key={student.id}>
                             <td>{student.name}</td>
                             <td>{student.age}</td>
                             <td>
-                                <button type="button" onClick={()=>deleteStudent(student.id)}>Delete</button>
+                                <button
+                                    type="button"
+                                    onClick={() => deleteStudent(student.id)}
+                                >
+                                    Delete
+                                </button>
                             </td>
                         </tr>
                     ))}
