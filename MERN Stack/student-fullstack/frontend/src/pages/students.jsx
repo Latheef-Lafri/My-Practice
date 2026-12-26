@@ -12,15 +12,7 @@ function Students() {
     const [name, setName] = useState("");
     const [age, setAge] = useState("");
 
-    // // Fetch API Function
-    // function getStudents() {
-
-    //     fetch("http://localhost:3000/api/students")
-    //         .then(response => response.json())
-    //         .then(data => console.log(data))
-    //         .catch(error => console.log(error));
-
-    //  }
+ 
 
     // Add Student Function
     function addStudent(event) {
@@ -62,9 +54,7 @@ function Students() {
         <div>
             <h1>Student Management System</h1>
 
-            {/* <button type="button" onClick={getStudents}>
-                Get Students
-            </button> */}
+
 
             <form onSubmit={addStudent}>
                 <input
