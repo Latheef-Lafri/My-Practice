@@ -1,4 +1,4 @@
-:root {
+/* :root {
   --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
@@ -48,13 +48,13 @@
   #social .button-icon {
     filter: invert(1) brightness(2);
   }
-}
+} */
 
 body {
   margin: 0;
 }
 
-#root {
+ #root {
   width: 1126px;
   max-width: 100%;
   margin: 0 auto;
@@ -64,7 +64,7 @@ body {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-}
+} 
 
 h1,
 h2 {
@@ -103,9 +103,9 @@ code,
   color: var(--text-h);
 }
 
-code {
+ code {
   font-size: 15px;
   line-height: 135%;
   padding: 4px 8px;
   background: var(--code-bg);
-}
+} 
