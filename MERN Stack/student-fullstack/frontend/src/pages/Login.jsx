@@ -7,7 +7,7 @@ function Login(){
 
 
     function handleLogin(event) {
-        event.praventDefault();
+        event.preventDefault();
 
         console.log ("Email:",email);
         console.log("Passeord:",password);
