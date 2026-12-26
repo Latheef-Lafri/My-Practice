@@ -6,12 +6,12 @@ function Login(){
     const[password,setPassword]=useState("");
 
 
-    function handleLogin(event){
+    function handleLogin(event) {
         event.praventDefault();
 
-        console.log ("Email",email);
-        console.log("Passeord",password);
-    }
+        console.log ("Email:",email);
+        console.log("Passeord:",password);
+    };
 
     return(
         <div>
