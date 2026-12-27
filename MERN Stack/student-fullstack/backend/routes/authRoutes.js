@@ -1,6 +1,7 @@
 import express from "express";
 import pool from "../config/db.js";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 const router=express.Router();
 
@@ -41,16 +42,36 @@ router.post("/login",async(req,res)=>{
 
 console.log("Password Match:", isMatch);
 
-        res.status(200).json({
-            message:"Login successful",
-            user:{
-                user_id:user.user_id,
-                email:user.email
-            }
-        });
-    }
+if (!isMatch) {
+    return res.status(401).json({
+        message: "Invalid password"
+    });
+}
 
-    catch (error){
+  //create jwt token
+  const token=jwt.sign(
+    {
+        user_id:user.user_id,
+        email:user.email
+    },
+     
+    process.env.JWT_SECRET,{
+        expiresIn:"1h"
+    }
+  );
+
+  //send token to frontend
+
+  res.status(200).json({
+    message:"Login Successful",
+    token:token,
+    user:{
+        user_id:user.user_id,
+        email:user.email
+    }
+  });
+
+    } catch (error){
         console.log(error.message);
         res.status(500).json({
             message:"server error"

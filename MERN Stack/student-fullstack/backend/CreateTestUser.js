@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 async function createUser(){
     try{
         const email="admin@gmail.com";
-        const password="admin123";
+        const password="123456";
 
         const hashedPassword=await bcrypt.hash(password,10);
 
