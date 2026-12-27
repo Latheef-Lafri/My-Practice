@@ -23,23 +23,23 @@ router.post("/login",async(req,res)=>{
         );
 
         if(result.rowCount===0)
-        {
-            return res.status(401).json({
-                message:"Invalid email or password"
-            });
-        }
+{
+    console.log("Email not found");
 
+    return res.status(401).json({
+        message:"Email not found"
+    });
+}
         const user=result.rows[0];
 
         //verify password
 
-        const isMatch=await bcrypt.compare(password,user.password_hash);
+        const isMatch = await bcrypt.compare(
+    password,
+    user.password_hash
+);
 
-        if(!isMatch){
-            return res.status(401).json({
-                message:"Invalid email or password"
-            });
-        }
+console.log("Password Match:", isMatch);
 
         res.status(200).json({
             message:"Login successful",

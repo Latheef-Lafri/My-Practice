@@ -13,8 +13,8 @@ function Login(){
     try{
         const data=await apiRequest(
             "/auth/login",{method:"POST",
-                Headers:{
-                    "content-Type":"application/json"
+                headers:{
+                    "Content-Type":"application/json"
                 },
 
                 body:JSON.stringify({
