@@ -350,6 +350,7 @@ function App(){
         <Link to ="/students">Students</Link>
         {"|"}
         <Link to ="/About">About</Link>
+        {"|"}
         <Link to ="/login">Login</Link>
         
         
