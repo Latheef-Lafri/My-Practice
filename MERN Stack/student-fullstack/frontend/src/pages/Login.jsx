@@ -1,4 +1,5 @@
 import { useState } from "react";
+import apiRequest from "../services/api";
 
 function Login(){
      
@@ -6,12 +7,32 @@ function Login(){
     const[password,setPassword]=useState("");
 
 
-    function handleLogin(event) {
-        event.preventDefault();
+   async function handleLogin(event){
+    event.preventDefault();
 
-        console.log ("Email:",email);
-        console.log("Password:",password);
-    };
+    try{
+        const data=await apiRequest(
+            "/auth/login",{method:"POST",
+                Headers:{
+                    "content-Type":"application/json"
+                },
+
+                body:JSON.stringify({
+                    email:email,
+                    password:password
+                })
+            }
+        );
+
+        alert(data.message);
+        console.log (data.user);
+    }
+
+    catch(error){
+        alert(error.message);
+    }
+
+   }
 
     return(
         <div>

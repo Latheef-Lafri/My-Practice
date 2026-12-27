@@ -21,6 +21,7 @@ app.use(express.json());
 // API Routes
 app.use("/api/students", studentRoutes);
 app.use("/api/courses", courseRoutes);
+app.use("/api/auth",authRoutes);
 
 // Home Route
 app.get("/", (req, res) => {
