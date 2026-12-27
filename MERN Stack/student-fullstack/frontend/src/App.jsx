@@ -351,7 +351,7 @@ function App(){
         
         
       </nav>
-       {/* <p>Backend API:{API_URL}</p>  */}
+       
       <Routes>
         <Route path="/" element={<Home/>}/>
         <Route path="/Students" element={<Student/>}/>
@@ -370,12 +370,13 @@ export default App;
 
 
 //mini project
-//   import Students from "./pages/students.jsx";
+/*   import Students from "./pages/students.jsx";
 
 
-//  function App(){
-//      return(
-//          <Students />
-//       );
-//   }
-//   export default App;
+  function App(){
+      return(
+          <Students />
+       );
+   }
+   export default App;
+   */

@@ -1,32 +1,37 @@
 
-import { useState } from "react";
+import { useState,} from "react";
 import apiRequest from "../services/api";
 
 function Students() {
 
     const [students, setStudents] = useState([
-        { id: 1, name: "Raja", age: 22 },
-        { id: 2, name: "kumaran", age: 24 },
-        { id: 3, name: "ahmed", age: 21 }
+         { id: 1, name: "Raja", age: 22 },
+         { id: 2, name: "kumaran", age: 24 },
+         { id: 3, name: "ahmed", age: 21 }
     ]);
 
     const [name, setName] = useState("");
     const [age, setAge] = useState("");
 
-    async function getStudents(){
-        try{
-            const data = await apiRequest("/students");
-            console.log(data);
-        }
-
-        catch(error){
-            console.log(error.message);
-        }
-    }
 
 
-    
-    
+
+
+
+     async function getStudents(){
+         try{
+             const data = await apiRequest("/students");
+             console.log(data);
+         }
+
+         catch(error){
+             console.log(error.message);
+         }
+     }
+
+
+
+
 
  
 
@@ -109,6 +114,9 @@ function Students() {
                     </tr>
                 </thead>
 
+
+
+
                 <tbody>
                     {students.map(student => (
                         <tr key={student.id}>
@@ -125,6 +133,11 @@ function Students() {
                         </tr>
                     ))}
                 </tbody>
+
+
+
+
+                
             </table>
         </div>
     );
