@@ -389,7 +389,7 @@ export default App;
 
 
 //mini project
-/*   import Students from "./pages/students.jsx";
+   import Students from "./pages/students.jsx";
 
 
   function App(){
@@ -398,4 +398,4 @@ export default App;
        );
    }
    export default App;
-  */ 
+  
