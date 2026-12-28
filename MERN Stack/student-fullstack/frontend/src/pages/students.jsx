@@ -81,11 +81,27 @@ function Students() {
   }
 
     // Delete Student Function
-    function deleteStudent(id) {
-        setStudents(previousStudents =>
-            previousStudents.filter(student => student.id !== id)
-        );
+  async function deleteStudent(id){
+    const conformDelete = window.confirm(
+        "Are tou sure tou went to delete this studnts?"
+    );
+    if(!conformDelete){
+        return;
     }
+    try{
+        const data =await apiRequest(`/students/${id}`,
+            {method:"DELETE"}
+        );
+
+        alert(data.message  || "Student Delete successfully");
+
+        await getStudents();
+
+    }
+    catch(error){
+        alert(error.message);
+    }
+  }
 
     return (
         <div>
