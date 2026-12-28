@@ -115,26 +115,26 @@ function Students() {
                 </thead>
 
 
-
-
-                <tbody>
-                    {students.map(student => (
-                        <tr key={student.id}>
-                            <td>{student.name}</td>
-                            <td>{student.age}</td>
-                            <td>
-                                <button
-                                    type="button"
-                                    onClick={() => deleteStudent(student.id)}
-                                >
-                                    Delete
-                                </button>
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-
-
+<tbody>
+    {students.length === 0 ? (
+        <tr>
+            <td colSpan="3">No Students Found</td>
+        </tr>
+    ) : (
+        students.map(student => (
+            <tr key={student.id}>
+                <td>{student.name}</td>
+                <td>{student.age}</td>
+                <td>
+                    <button type="button"
+                    onClick={() =>
+                        deleteStudent(student.id)
+                    }>Delete</button>
+                </td>
+            </tr>
+        ))
+    )}
+</tbody>
 
 
                 

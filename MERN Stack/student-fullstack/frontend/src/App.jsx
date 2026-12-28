@@ -313,9 +313,9 @@ export default App;
 */
 
 
-//react router
-
-/*import { Routes,Route,Link } from "react-router";
+//final project
+/*
+import { Routes,Route,Link,useNavigate } from "react-router";
 import Students from "./pages/students.jsx";
 import Login from "./pages/Login.jsx";
 
@@ -338,7 +338,20 @@ function Student(){
 //      return<h1>About Page</h1>;
 // }
 
+//Logout Function
+function Logout(){
+    const navigate=useNavigate();
 
+    function handleLogout(){
+        localStorage.removeItem("token");
+        alert("Logout Successful");
+        navigate("/login");
+    }
+
+    return(
+        <button onClick={handleLogout}>Logout</button>
+    );
+}
 
 
 function App(){
@@ -352,6 +365,8 @@ function App(){
         <Link to ="/About">About</Link>
         {"|"}
         <Link to ="/login">Login</Link>
+       
+        <Logout/>
         
         
       </nav>
@@ -374,7 +389,7 @@ export default App;
 
 
 //mini project
-   import Students from "./pages/students.jsx";
+/*   import Students from "./pages/students.jsx";
 
 
   function App(){
@@ -383,4 +398,4 @@ export default App;
        );
    }
    export default App;
-   
+  */ 
