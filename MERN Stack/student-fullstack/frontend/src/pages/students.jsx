@@ -9,6 +9,8 @@ function Students() {
     //existing state
     const [name, setName] = useState("");
     const [age, setAge] = useState("");
+    const [email,setEmail]=useState("");
+    const [courseId,setCourseId]=useState("");
 
 
     async function getStudents(){
@@ -36,33 +38,47 @@ function Students() {
  
 
     // Add Student Function
-    function addStudent(event) {
-        event.preventDefault();
+  async function addStudent(event){
+    event.preventDefault();
 
-        const parseAge = Number(age);
+    const parseAge=Number(age);
+    const parseCourseId=Number(courseId);
 
-        if (
-            !name.trim() ||
-            !Number.isInteger(parseAge) ||
-            parseAge < 16 ||
-            parseAge > 30
-        ) {
-            return;
-        }
+    if(
+        !name.trim() ||
+        !email.trim() ||
+        !Number.isInteger(parseAge) ||
+        parseAge < 16   ||
+        parseAge > 30   ||
+        !Number.isFinite(parseCourseId) ||
+        parseCourseId<=0
+    ){
+        alert("Please enter valid student details");
+        return;
+    }
 
-        const newstudent = {
-            id: crypto.randomUUID(),
-            name: name.trim(),
-            age: parseAge
-        };
+    try{
+        await apiRequest("/students", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                student_name: name.trim(),
+                age: parseAge,
+                email: email.trim(),
+                course_id: parseCourseId
+            })
+        });
 
-        setStudents(previousStudents => [
-            ...previousStudents, newstudent
-        ]);
-
+        await getStudents();
         setName("");
         setAge("");
+        setEmail("");
+        setCourseId("");
     }
+    catch(error){
+        console.log(error.message);
+    }
+  }
 
     // Delete Student Function
     function deleteStudent(id) {
@@ -91,12 +107,29 @@ function Students() {
                 />
 
                 <input
+                    type="email"
+                    placeholder="Email"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    required
+                />
+
+                <input
                     type="number"
                     placeholder="Age"
                     value={age}
                     onChange={e => setAge(e.target.value)}
                     min="16"
                     max="30"
+                    required
+                />
+
+                <input
+                    type="number"
+                    placeholder="Course ID"
+                    value={courseId}
+                    onChange={e => setCourseId(e.target.value)}
+                    min="1"
                     required
                 />
 
