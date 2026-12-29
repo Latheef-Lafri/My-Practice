@@ -46,7 +46,7 @@
       scale(1.4);
   } */
 
-  .vite {
+  /* .vite {
     z-index: 0;
     top: 107px;
     height: 26px;
@@ -54,7 +54,7 @@
     transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
       scale(0.8);
   }
-}
+} */
 
 #center {
   display: flex;

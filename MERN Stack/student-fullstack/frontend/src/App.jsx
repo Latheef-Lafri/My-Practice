@@ -314,7 +314,7 @@ export default App;
 
 
 //final project
-/*
+
 import { Routes,Route,Link,useNavigate } from "react-router";
 import Students from "./pages/students.jsx";
 import Login from "./pages/Login.jsx";
@@ -383,13 +383,13 @@ function App(){
 }
 
 export default App;
-*/
+
 
 
 
 
 //mini project
-   import Students from "./pages/students.jsx";
+  /* import Students from "./pages/students.jsx";
 
 
   function App(){
@@ -398,4 +398,4 @@ export default App;
        );
    }
    export default App;
-  
+  */
